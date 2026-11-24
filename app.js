@@ -1,11 +1,13 @@
 const express = require("express");
 const app = express()
+app.use(express.json()) //allowing json data in request
 const DbConnection = require("./src/utils/DBConnection")
 DbConnection() //function call
 
 //routes require
 const userRoutes = require("./src/routes/UserRoutes")
 app.use(userRoutes)
+
 
 
 

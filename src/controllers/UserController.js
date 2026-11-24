@@ -10,6 +10,35 @@ const getUsers = async(req,res)=>{
     })
 
 }
+
+const getUserById  =async(req,res)=>{
+
+    const id = req.params.id;
+    //db.users.find({_id:id}) //[]
+    const foundUser = await userSchema.findById(id)  //{}
+    console.log(id)
+    res.json({
+        message:"user found by id",
+        data:foundUser
+    })
+
+
+}
+
+const addUser = async(req,res)=>{
+
+    console.log("req.body...",req.body)
+    //db.users.insertOne({})
+    //userSchema.insertOne(req.body)
+    const savedUser = await userSchema.insertOne(req.body)
+    res.json({
+        message:"data saved.",
+        data:savedUser
+    })
+
+
+}
 module.exports = {
-    getUsers
+    getUsers,getUserById,
+    addUser
 }
