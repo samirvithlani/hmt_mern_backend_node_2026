@@ -11,6 +11,23 @@ const userSchema = new Schema({
     },
     status:{
         type:Boolean
+    },
+    skills:[
+        {
+            type:String
+        }
+    ],
+    bloodGroup:{
+        type:String,
+        enum:["A+","B+","A-","B-","AB+"]
+    },
+    address:{
+        state:{
+            type:String
+        },
+        city:{
+            type:String
+        }
     }
 })
 

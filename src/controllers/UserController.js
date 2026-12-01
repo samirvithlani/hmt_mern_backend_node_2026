@@ -25,16 +25,38 @@ const getUserById  =async(req,res)=>{
 
 }
 
+// const addUser = async(req,res)=>{
+
+//     console.log("req.body...",req.body) //{} json object
+//     //db.users.insertOne({})
+//     //userSchema.insertOne(req.body)
+//     const savedUser = await userSchema.insertOne(req.body)
+//     res.json({
+//         message:"data saved.",
+//         data:savedUser
+//     })
+
+
+// }
+
+//with try catch
 const addUser = async(req,res)=>{
 
-    console.log("req.body...",req.body)
+    console.log("req.body...",req.body) //{} json object
     //db.users.insertOne({})
     //userSchema.insertOne(req.body)
-    const savedUser = await userSchema.insertOne(req.body)
-    res.json({
-        message:"data saved.",
-        data:savedUser
-    })
+    try{
+        const savedUser = await userSchema.insertOne(req.body)
+        res.json({
+            message:"data saved.",
+            data:savedUser
+        })
+    }catch(err){
+        res.json({
+            message:"error while adding user",
+            err:err
+        })
+    }    
 
 
 }
