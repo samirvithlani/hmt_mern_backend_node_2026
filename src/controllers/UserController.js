@@ -80,7 +80,31 @@ const deleteUser = async(req,res)=>{
     }
 }
 
+const updateUser = async(req,res)=>{
+
+    const id = req.params.id;
+    const data = req.body;
+
+    try{
+
+        //const userafterupdate = await userSchema.findByIdAndUpdate(id,data)
+        const userafterupdate = await userSchema.findByIdAndUpdate(id,data,{new:true}) //will return new updated object..
+        res.json({
+            message:"user updated.",
+            data:userafterupdate
+        })
+
+    }catch(err){
+        res.json({
+            message:"error while updating user.",
+            err:err
+        })
+    }
+
+
+}
+
 module.exports = {
     getUsers,getUserById,
-    addUser,deleteUser
+    addUser,deleteUser,updateUser
 }

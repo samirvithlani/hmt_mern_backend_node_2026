@@ -14,4 +14,5 @@ router.post("/user",userController.addUser)
 //localhost:3000/user/y82u2ipkslsasassass
 router.delete("/user/:id",userController.deleteUser)
 
+router.put("/user/:id",userController.updateUser)
 module.exports = router
