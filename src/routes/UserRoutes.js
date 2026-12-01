@@ -9,7 +9,9 @@ router.get("/users",userController.getUsers)
 //localhost:3000/user/6afbfe402efb2ff61bf998ae
 router.get("/user/:id",userController.getUserById)
 
-//localhost:3000/user
+
 router.post("/user",userController.addUser)
+//localhost:3000/user/y82u2ipkslsasassass
+router.delete("/user/:id",userController.deleteUser)
 
 module.exports = router

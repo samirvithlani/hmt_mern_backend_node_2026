@@ -60,7 +60,27 @@ const addUser = async(req,res)=>{
 
 
 }
+
+const deleteUser = async(req,res)=>{
+
+    //db.users.deleteOne({_id:"slkasnaaslasjknkla"})
+    try{
+
+        const userAfterDelete = await userSchema.findByIdAndDelete(req.params.id)
+        res.json({
+            message:"user deleted",
+            data:userAfterDelete
+        })
+
+    }catch(err){
+        res.json({
+            message:"error while deleting user",
+            err:err
+        })
+    }
+}
+
 module.exports = {
     getUsers,getUserById,
-    addUser
+    addUser,deleteUser
 }
