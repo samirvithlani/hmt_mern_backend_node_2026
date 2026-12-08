@@ -5,7 +5,7 @@ const mailSend = async(to,subject,text)=>{
     const transport = mailer.createTransport({
         auth:{
             pass:"",
-            user:""
+            user:"pythonforsamir@gmail.com"
         },
         service:"gmail"
     })

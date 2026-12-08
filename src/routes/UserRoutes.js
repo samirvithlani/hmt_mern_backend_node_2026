@@ -1,11 +1,13 @@
 const router = require("express").Router()
 const userController = require("../controllers/UserController")
+const testMiddleware = require("../middlewares/testMiddleware")
 
 // router.get("/users",async(req,res)=>{
 //     //logic
 // })
 //localhost:3000/users
-router.get("/users",userController.getUsers)
+//router.get("/users",testMiddleware,userController.getUsers) //non param middleware
+router.get("/users",testMiddleware("usa"),userController.getUsers)
 //localhost:3000/user/6afbfe402efb2ff61bf998ae
 router.get("/user/:id",userController.getUserById)
 
