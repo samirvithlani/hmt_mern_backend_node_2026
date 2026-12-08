@@ -55,3 +55,7 @@ src
 
 GET: localhost:3000/users
 request ->app.js -->routes -->controller -[model] -->response
+
+
+npm i nodemailer
+

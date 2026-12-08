@@ -12,6 +12,10 @@ const userSchema = new Schema({
     status:{
         type:Boolean
     },
+    email:{
+        type:String,
+        unique:true
+    },
     skills:[
         {
             type:String
