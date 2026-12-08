@@ -59,3 +59,16 @@ request ->app.js -->routes -->controller -[model] -->response
 
 npm i nodemailer
 
+file uploading..
+
+database store:
+server store:
+cloude store:
+
+
+iphone list:
+image: cloude | server
+filename: db store
+
+
+npm i multer

@@ -1,6 +1,7 @@
 const router = require("express").Router()
 const userController = require("../controllers/UserController")
 const testMiddleware = require("../middlewares/testMiddleware")
+const upload = require("../middlewares/uploadMiddleware")
 
 // router.get("/users",async(req,res)=>{
 //     //logic
@@ -12,7 +13,7 @@ router.get("/users",testMiddleware("usa"),userController.getUsers)
 router.get("/user/:id",userController.getUserById)
 
 
-router.post("/user",userController.addUser)
+router.post("/user",upload.single("file"), userController.addUser)
 //localhost:3000/user/y82u2ipkslsasassass
 router.delete("/user/:id",userController.deleteUser)
 
