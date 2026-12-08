@@ -32,6 +32,9 @@ const userSchema = new Schema({
         city:{
             type:String
         }
+    },
+    imageURL:{
+        type:String
     }
 })
 
