@@ -1,6 +1,6 @@
 const userSchema = require("../models/UserModel")
 const mailSend = require("../utils/MailUtils")
-
+const uploadToCloud = require("../utils/cloudinaryUtils")
 //localhost:3000/users
 const getUsers = async(req,res)=>{
     //db.users.find()
@@ -49,13 +49,18 @@ const addUser = async(req,res)=>{
     console.log("file object -",req.file) //path access db..
     try{
         //const savedUser = await userSchema.insertOne(req.body)
-        const savedUser = await userSchema.insertOne({...req.body,imageURL:req.file.path})
+        //const savedUser = await userSchema.insertOne({...req.body,imageURL:req.file.path}) //server upliading..
+        const cloudinaryResponse = await uploadToCloud(req.file.path)
+        console.log("cloudinary Response",cloudinaryResponse)
+
+        const savedUser = await userSchema.insertOne({...req.body,imageURL:cloudinaryResponse.secure_url})
         //await mailSend(savedUser.email,"WELCOME MAIL","WELCOME TO JOB OUR PORTAL")
         res.json({
             message:"data saved.",
             data:savedUser
         })
     }catch(err){
+        console.log(err)
         res.json({
             message:"error while adding user",
             err:err
