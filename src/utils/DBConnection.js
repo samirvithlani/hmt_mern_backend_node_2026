@@ -1,9 +1,10 @@
 const mongoose = require("mongoose")
+require("dotenv").config()
 
 //function
 const DbConnection = ()=>{
 
-    mongoose.connect("mongodb://127.0.0.1:27017/hmt_node").then(()=>{
+    mongoose.connect(process.env.MONGO_URL).then(()=>{
         console.log(`db connected...`)
     }).catch((err)=>{
         console.log("error in db connection",err)
