@@ -35,7 +35,12 @@ const userSchema = new Schema({
     },
     imageURL:{
         type:String
-    }
+    },
+    thumbnails:[
+        {
+            type:String
+        }
+    ]
 })
 
 //userScheam -->bind --> users -->collection | table

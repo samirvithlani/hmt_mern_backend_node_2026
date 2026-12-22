@@ -41,19 +41,57 @@ const getUserById  =async(req,res)=>{
 // }
 
 //with try catch
+//single file uploading...
+// const addUser = async(req,res)=>{
+
+//     console.log("req.body...",req.body) //{} json object
+//     //db.users.insertOne({})
+//     //userSchema.insertOne(req.body)
+//     console.log("file object -",req.file) //path access db..
+//     try{
+//         //const savedUser = await userSchema.insertOne(req.body)
+//         //const savedUser = await userSchema.insertOne({...req.body,imageURL:req.file.path}) //server upliading..
+//         const cloudinaryResponse = await uploadToCloud(req.file.path)
+//         console.log("cloudinary Response",cloudinaryResponse)
+
+//         const savedUser = await userSchema.insertOne({...req.body,imageURL:cloudinaryResponse.secure_url})
+//         //await mailSend(savedUser.email,"WELCOME MAIL","WELCOME TO JOB OUR PORTAL")
+//         res.json({
+//             message:"data saved.",
+//             data:savedUser
+//         })
+//     }catch(err){
+//         console.log(err)
+//         res.json({
+//             message:"error while adding user",
+//             err:err
+//         })
+//     }    
+
+
+// }
+
+
+//multipule file..
 const addUser = async(req,res)=>{
 
     console.log("req.body...",req.body) //{} json object
     //db.users.insertOne({})
     //userSchema.insertOne(req.body)
-    console.log("file object -",req.file) //path access db..
+    //console.log("file object -",req.file) //path access db..
+    console.log("file objects -",req.files) //path access db.. multipule
+    //req.files. ---> [] array
     try{
-        //const savedUser = await userSchema.insertOne(req.body)
-        //const savedUser = await userSchema.insertOne({...req.body,imageURL:req.file.path}) //server upliading..
-        const cloudinaryResponse = await uploadToCloud(req.file.path)
-        console.log("cloudinary Response",cloudinaryResponse)
+        
+        //const cloudinaryResponse = await uploadToCloud(req.file.path)
+        const cloudinaryResponse = await Promise.all(req.files.map((file)=>uploadToCloud(file.path)))
+        console.log("cloudinary Response",cloudinaryResponse) //array..
 
-        const savedUser = await userSchema.insertOne({...req.body,imageURL:cloudinaryResponse.secure_url})
+        //get secure url from cloudryResponse array
+        //[{..secure_url},{...},{..},{..}]
+        const urls = cloudinaryResponse.map((file)=>file.secure_url) //urls []
+        console.log("urls",urls)
+        const savedUser = await userSchema.insertOne({...req.body,imageURL:cloudinaryResponse[0].secure_url,thumbnails:urls})
         //await mailSend(savedUser.email,"WELCOME MAIL","WELCOME TO JOB OUR PORTAL")
         res.json({
             message:"data saved.",
